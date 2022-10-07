@@ -1,6 +1,6 @@
 # FP Extractor
 
-The extension replicate the fingierprinting process of target web page. 
+The extension replicates the fingierprinting process of a target web page. 
 
 - Stay on the target page for a few seconds to allow the page's fingerprinting process and extensions's fingerprinting extraction to complete
 - Click the extension to download the generated HTML file 

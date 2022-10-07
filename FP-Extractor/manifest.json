@@ -1,0 +1,29 @@
+{
+
+  "version": "0.1",
+  "manifest_version": 2,
+  "short_name": "FPJS-Extractor",
+  "name": "Fingerprint Extractor",
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "permissions": ["storage", "notifications", "<all_urls>", "downloads"],
+  "description": "Generate fingerprinting JavaScript",
+  "browser_action": {
+    "default_title": "Fingerprint JS Generator",
+    "default_icon": {
+      "64": "icons/64.png"
+    }
+  },
+  "content_scripts": [{
+    "all_frames": true,
+    "matches": ["*://*/*"],
+    "match_about_blank": true,
+    "run_at": "document_start",
+    "js": ["detect.js"]
+  }],
+  "icons": {
+    "64": "icons/64.png"
+  },
+  "content_security_policy": "script-src 'self' 'sha256-tJcoMTzgLr7Dpm2m0i7wReO/nZnwSKwZzG8on3TO1LQ='; object-src 'self'"
+}

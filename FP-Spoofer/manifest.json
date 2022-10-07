@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "manifest_version": 2,
+  "short_name": "FP-spoofer",
+  "name": "Fingerprint Spoofer",
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "permissions": ["storage", "contextMenus", "notifications", "webRequest", "<all_urls>", "webRequestBlocking"],
+  "description": "Detect fingerprinting and report fake values",
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Fingerprint Spoofer",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "64": "icons/64.png"
+    }
+  },
+  "content_scripts": [{
+    "all_frames": true,
+    "matches": ["*://*/*"],
+    "match_about_blank": true,
+    "run_at": "document_start",
+    "js": ["spoof.js"]
+  }],
+  "web_accessible_resources": [
+    "data.json"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "64": "icons/64.png",
+    "128": "icons/128.png"
+  }
+}

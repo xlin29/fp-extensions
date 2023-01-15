@@ -133,7 +133,7 @@ chrome.browserAction.onClicked.addListener(function () {
   }
   const getWebGl = function(){
     var webglFP = {};
-    var canvas = document.createElement('canvas');
+    canvas = document.createElement('canvas');
     var gl = canvas.getContext('webgl');
     var debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
     webglFP['37445'] = gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL);

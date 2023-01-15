@@ -725,7 +725,7 @@ const fpInject = function () {
         else if (['webgl', 'experimental-webg', 'webgl2'].some(word => contextArgu == word))
           // contextArgu == 'webgl' || contextArgu == 'experimental-webg' || contextArgu == 'webgl2')
         canvasName = 'gl';
-        canvasCode += `${canvasName} = canvas.getContext("${contextArgu}");\n`;
+        canvasCode += `var ${canvasName} = canvas.getContext("${contextArgu}");\n`;
       }
       else if('ctxStyles' in item ){ //no need to generate code for default styling
         styleObj = item['ctxStyles'];
